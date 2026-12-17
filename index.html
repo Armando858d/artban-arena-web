@@ -1,20 +1,102 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ARTBAN Arena 43</title><style>body{margin:0;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 80% 10%,#422053,transparent 55%),#070e23;color:white;font:700 16px Arial}main{width:min(85vw,480px)}h1{font:italic 1000 min(11vw,56px) Arial;letter-spacing:-3px;text-shadow:4px 4px #e12761}i,button{color:#eaff44}small{color:#60eeff;letter-spacing:4px}input,button{width:100%;box-sizing:border-box;padding:16px;font:700 18px Arial;border:1px solid #4ccde8;background:#13233c;color:white;margin-top:12px;border-radius:5px}button{background:#eaff44;color:#071129;cursor:pointer}iframe{position:fixed;inset:0;border:0;width:100%;height:100%}p{color:#b6c8eb}</style><main><small>43 / NOCHE DE PELEAS</small><h1>ARTBAN <i>ARENA</i></h1><form><label>Contraseña del juego<input required type=password></label><button>ENTRAR →</button></form><p>Usa Chrome o Edge con WebGL 2.</p></main><script src="files.js"></script><script>
-const form=document.querySelector('form'),msg=document.querySelector('p'),sw=navigator.serviceWorker
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARTBAN Arena 44 · Copa del bazar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 8% 15%,#184265,transparent 55%),radial-gradient(ellipse at 90% 90%,#60143d,transparent 64%),#090e20;color:white;font:700 16px Arial}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(126deg,#09051455 0 6vw,transparent 6vw 15vw),radial-gradient(#ffffff24 .75px,transparent 1px) 0 0/6px 6px}
+main{position:relative;width:min(87vw,500px);margin:4vh auto}
+h1{font:italic 1000 clamp(36px,9vw,65px)/.94 Arial;letter-spacing:-.075em;text-shadow:-3px 4px #d82253,1px -2px #21cdda;margin:.42em 0 .68em}
+i{color:#eaff44}small{color:#75efff;letter-spacing:3px;font-weight:900}
+form{padding:24px;background:#081226dd;border-top:3px solid #6eeeff;box-shadow:0 20px 65px #0005}
+input[type=password],button{width:100%;padding:14px;font:700 18px Arial;border:1px solid #39648e;background:#142440;color:white;margin-top:11px;border-radius:4px}
+input:focus{outline:2px solid #78eeff}button{font:italic 900 20px Arial;background:#eaff44;color:#071129;cursor:pointer;border:none}
+button:disabled{opacity:.68;cursor:progress}
+.opt{display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:18px}input[type=checkbox]{accent-color:#ceff27;width:18px;height:18px;margin:0}
+p,footer,.tip{color:#b6c8eb;font-size:14px;line-height:1.45}
+.tip{margin:6px 0 8px 28px;font-weight:500}
+p{min-height:2.8em;margin:14px 0 0}
+progress{accent-color:#eaff44;width:100%}
+footer{text-align:center;margin:15px 0;font-size:12px;letter-spacing:1px}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+</style>
+<main><small>44 &nbsp; / &nbsp; COPA DEL BAZAR</small>
+<h1>ARTBAN <i>ARENA</i></h1>
+<form><label>Contraseña del juego<input type="password" autocomplete="current-password" required></label>
+<label class="opt"><input type="checkbox" id="save">Preparar para jugar sin conexión</label>
+<div class="tip">Guarda todos los escenarios, peleadores y audios en este navegador. Reserva unos 300 MB.</div>
+<button type="submit">ENTRAR A LA ARENA →</button>
+<p role="status">Usa Chrome o Edge con WebGL 2. Pulsa A en tu mando para abrir el teclado.</p>
+<progress hidden max="100"></progress></form>
+<footer>15 PELEADORES &nbsp; / &nbsp; 1–2 JUGADORES &nbsp; / &nbsp; TORNEO LOCAL</footer></main>
+<script src="files44.js"></script>
+<script>
+const form=document.querySelector('form'),msg=document.querySelector('p'),sw=navigator.serviceWorker,bar=document.querySelector('progress'),btn=form.querySelector('button')
 let key
 sw?.addEventListener('message',e=>{if(e.data==='key'&&key)e.source.postMessage({key})})
+const err44=t=>{msg.textContent=t;btn.disabled=false;bar.hidden=true}
 form.onsubmit=async e=>{
- e.preventDefault();const pass=form.querySelector('input').value;form.querySelector('button').disabled=true
+ e.preventDefault()
+ if(btn.disabled)return
+ const pass=form.querySelector('input').value,prepare=document.querySelector('#save').checked
+ btn.disabled=true
  try{
- msg.textContent='Preparando la arena… La primera descarga puede tardar.'
- await sw.register('./sw.js');await sw.ready
- if(!sw.controller)await new Promise(r=>sw.addEventListener('controllerchange',r,{once:true}))
- const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey'])
- key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(salt),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])
- const channel=new MessageChannel(),ticket=crypto.randomUUID()
- await new Promise(r=>{channel.port1.onmessage=r;sw.controller.postMessage({key,ticket},[channel.port2])})
- const frame=document.createElement('iframe');frame.allowFullscreen=true
- frame.onload=()=>{const w=frame.contentWindow,p=w.document.querySelector('#password');if(!p){frame.remove();msg.textContent='Revisa tu contraseña y la conexión.';form.querySelector('button').disabled=false;return}frame.onload=null;w.navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='key')e.source.postMessage({key})});p.value=pass;p.form.requestSubmit();form.reset();w.focus()}
- frame.src='ARTBAN_Arena_43.html?'+ticket;document.body.append(frame)
- }catch(err){msg.textContent=err.message;form.querySelector('button').disabled=false}
+  if(!sw)throw Error('Activa el almacenamiento del navegador.')
+  msg.textContent='Abriendo la arena…'
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=44'))await sw.register('./sw.js?v=44',{updateViaCache:'none'})
+  else sw.getRegistration().then(r=>r?.update()).catch(()=>{})
+  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=44');i++)await new Promise(r=>setTimeout(r,80))
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=44'))throw Error('Recarga la página para actualizar la arena.')
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey'])
+  key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(salt),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])
+  const channel=new MessageChannel(),ticket=crypto.randomUUID()
+  await new Promise((resolve,reject)=>{
+   channel.port1.onmessage=e=>{
+    const {progress,error,ok}=e.data
+    if(error){reject(Error(error));return}
+    if(ok){resolve();return}
+    bar.hidden=false;bar.value=progress*100
+    msg.textContent='Guardando el juego en este navegador… '+Math.floor(progress*100)+' %'
+   }
+   sw.controller.postMessage({key,ticket,prepare},[channel.port2])
+  })
+  msg.textContent=prepare?'Juego guardado. Iniciando…':'Cargando el escenario y los peleadores…'
+  const frame=document.createElement('iframe');frame.allowFullscreen=true;frame.title='ARTBAN Arena'
+  frame.onload=()=>{
+   const w=frame.contentWindow,p=w.document.querySelector('#password')
+   if(!p){frame.remove();err44('Revisa tu conexión y vuelve a intentar.');return}
+   frame.onload=null;w.navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='key')e.source.postMessage({key})})
+   p.value=pass;p.form.requestSubmit();form.reset();document.querySelector('main').hidden=true;w.focus()
+  }
+  frame.src='ARTBAN_Arena_44.html?'+ticket;document.body.append(frame)
+ }catch(err){err44(err.message)}
 }
-</script></html>
+</script>
+<script>(()=>{
+const pw=document.querySelector('input[type=password]')
+if(!pw)return
+const pad=document.createElement('div')
+pad.style.cssText='position:fixed;z-index:2147483645;bottom:2vh;left:50%;transform:translateX(-50%);background:#080f20f7;border:2px solid #7ceaff;width:min(620px,94vw);padding:14px 20px;box-shadow:0 12px 43px #0009;color:white;font:700 16px system-ui'
+let index=0,caps=false,last={},opened=false,seen=false
+const rows='1234567890qwertyuiopasdfghjkl-zxcvbnm_!?.@#$%&*+/='
+const paint=()=>{pad.innerHTML='<div style="margin-bottom:10px">8BitDo &nbsp; / &nbsp; Acceso &nbsp; '+('•'.repeat(Math.min(32,pw.value.length)))+'</div><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:5px">'+[...(caps?rows.toUpperCase():rows)].map((x,n)=>'<span style="text-align:center;padding:6px 0;background:'+(n===index?'#ddff38;color:#111':'#283559')+'">'+x+'</span>').join('')+'</div><div style="font-size:13px;margin-top:10px">A Escribir · X Borrar · Y Mayúsculas · Menú Entrar · B Cerrar</div>'}
+function tick(){
+ if(!pw.isConnected||document.querySelector('iframe')){pad.remove();return}if(document.querySelector('button').disabled){pad.remove();opened=false;requestAnimationFrame(tick);return}
+ const g=Array.from(navigator.getGamepads?.()||[]).find(x=>x?.connected!==false&&x?.buttons?.length>=16)
+ if(g){
+ const b=n=>!!g.buttons[n]?.pressed,a=g.axes[0]||0,y=g.axes[1]||0,q={l:b(14)||a<-.55,r:b(15)||a>.55,u:b(12)||y<-.55,d:b(13)||y>.55,a:b(0),b:b(1),x:b(2),y:b(3),m:b(9)}
+ const edge=Object.keys(q).find(k=>q[k]&&!last[k]);last=q
+ if(edge){
+  if(!opened&&edge!=='m'){opened=true;document.body.append(pad)}
+  else if(edge==='b'){pad.remove();opened=false}
+  else if(edge==='x')pw.value=pw.value.slice(0,-1)
+  else if(edge==='y')caps=!caps
+  else if(edge==='a')pw.value+=(caps?rows.toUpperCase():rows)[index]
+  else if(edge==='m'){pad.remove();opened=false;pw.form?.requestSubmit()}
+  else index=(index+({l:-1,r:1,u:-10,d:10}[edge]||0)+rows.length)%rows.length
+  if(opened)paint()
+ }
+ }
+ requestAnimationFrame(tick)
+}
+requestAnimationFrame(tick)
+})();</script></html>
