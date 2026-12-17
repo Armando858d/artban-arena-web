@@ -1,0 +1,20 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ARTBAN Arena 43</title><style>body{margin:0;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 80% 10%,#422053,transparent 55%),#070e23;color:white;font:700 16px Arial}main{width:min(85vw,480px)}h1{font:italic 1000 min(11vw,56px) Arial;letter-spacing:-3px;text-shadow:4px 4px #e12761}i,button{color:#eaff44}small{color:#60eeff;letter-spacing:4px}input,button{width:100%;box-sizing:border-box;padding:16px;font:700 18px Arial;border:1px solid #4ccde8;background:#13233c;color:white;margin-top:12px;border-radius:5px}button{background:#eaff44;color:#071129;cursor:pointer}iframe{position:fixed;inset:0;border:0;width:100%;height:100%}p{color:#b6c8eb}</style><main><small>43 / NOCHE DE PELEAS</small><h1>ARTBAN <i>ARENA</i></h1><form><label>Contraseña del juego<input required type=password></label><button>ENTRAR →</button></form><p>Usa Chrome o Edge con WebGL 2.</p></main><script src="files.js"></script><script>
+const form=document.querySelector('form'),msg=document.querySelector('p'),sw=navigator.serviceWorker
+let key
+sw?.addEventListener('message',e=>{if(e.data==='key'&&key)e.source.postMessage({key})})
+form.onsubmit=async e=>{
+ e.preventDefault();const pass=form.querySelector('input').value;form.querySelector('button').disabled=true
+ try{
+ msg.textContent='Preparando la arena… La primera descarga puede tardar.'
+ await sw.register('./sw.js');await sw.ready
+ if(!sw.controller)await new Promise(r=>sw.addEventListener('controllerchange',r,{once:true}))
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey'])
+ key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(salt),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])
+ const channel=new MessageChannel(),ticket=crypto.randomUUID()
+ await new Promise(r=>{channel.port1.onmessage=r;sw.controller.postMessage({key,ticket},[channel.port2])})
+ const frame=document.createElement('iframe');frame.allowFullscreen=true
+ frame.onload=()=>{const w=frame.contentWindow,p=w.document.querySelector('#password');if(!p){frame.remove();msg.textContent='Revisa tu contraseña y la conexión.';form.querySelector('button').disabled=false;return}frame.onload=null;w.navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='key')e.source.postMessage({key})});p.value=pass;p.form.requestSubmit();form.reset();w.focus()}
+ frame.src='ARTBAN_Arena_43.html?'+ticket;document.body.append(frame)
+ }catch(err){msg.textContent=err.message;form.querySelector('button').disabled=false}
+}
+</script></html>
