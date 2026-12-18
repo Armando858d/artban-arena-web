@@ -1,7 +1,7 @@
-importScripts('files44.js')
+importScripts('files45.js')
 const bucket='arena44-bazar-1',memory=new Map(),keys=new Map(),loading=new Map()
 const here=p=>new URL(p,self.registration.scope).href
-const shell=['index.html','files44.js']
+const shell=['index.html','files45.js']
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(bucket)
  await Promise.all(shell.map(async n=>{const r=await fetch(here(n),{cache:'reload'});if(!r.ok)throw Error(n);await cache.put(here(n),r)}))
@@ -11,7 +11,7 @@ self.onactivate=e=>e.waitUntil(self.clients.claim())
 async function part(i){
  if(memory.has(i)){let a=memory.get(i);memory.delete(i);memory.set(i,a);return a}
  if(!loading.has(i))loading.set(i,(async()=>{
-  const cache=await caches.open(bucket),url=here('b44-'+i+'.bin')
+  const cache=await caches.open(bucket),url=here(paths[i])
   let stored=await cache.match(url),bytes
   for(let t=0;t<3;t++){
    try{
@@ -47,7 +47,7 @@ self.onmessage=e=>{
      while(next<sizes.length){
       const i=next++
       await part(i)
-      if(!await cache.match(here('b44-'+i+'.bin')))throw Error('Espacio insuficiente')
+      if(!await cache.match(here(paths[i])))throw Error('Espacio insuficiente')
       port.postMessage({progress:(done+=sizes[i])/total})
      }
     }
