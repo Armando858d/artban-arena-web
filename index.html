@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARTBAN Arena 47 · Copa del bazar · Revancha</title>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARTBAN Arena 48 · Copa del bazar · Revancha</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 8% 15%,#184265,transparent 55%),radial-gradient(ellipse at 90% 90%,#60143d,transparent 64%),#090e20;color:white;font:700 16px Arial}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(126deg,#09051475 0 6vw,transparent 6vw 15vw),radial-gradient(#ffffff24 .75px,transparent 1px) 0 0/6px 6px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(126deg,#09051485 0 6vw,transparent 6vw 15vw),radial-gradient(#ffffff24 .75px,transparent 1px) 0 0/6px 6px}
 main{position:relative;width:min(87vw,500px);margin:4vh auto}
 h1{font:italic 1000 clamp(36px,9vw,65px)/.94 Arial;letter-spacing:-.075em;text-shadow:-3px 4px #d82253,1px -2px #21cdda;margin:.42em 0 .68em}
-i{color:#eaff47}small{color:#75efff;letter-spacing:3px;font-weight:900}
+i{color:#eaff48}small{color:#75efff;letter-spacing:3px;font-weight:900}
 form{padding:24px;background:#081226dd;border-top:3px solid #6eeeff;box-shadow:0 20px 65px #0005}
-input[type=password],button{width:100%;padding:14px;font:700 18px Arial;border:1px solid #39648e;background:#142470;color:white;margin-top:11px;border-radius:4px}
-input:focus{outline:2px solid #78eeff}button{font:italic 900 20px Arial;background:#eaff47;color:#071129;cursor:pointer;border:none}
+input[type=password],button{width:100%;padding:14px;font:700 18px Arial;border:1px solid #39648e;background:#142480;color:white;margin-top:11px;border-radius:4px}
+input:focus{outline:2px solid #78eeff}button{font:italic 900 20px Arial;background:#eaff48;color:#071129;cursor:pointer;border:none}
 button:disabled{opacity:.68;cursor:progress}
 .opt{display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:18px}input[type=checkbox]{accent-color:#ceff27;width:18px;height:18px;margin:0}
-p,footer,.tip{color:#b6c8eb;font-size:14px;line-height:1.47}
+p,footer,.tip{color:#b6c8eb;font-size:14px;line-height:1.48}
 .tip{margin:6px 0 8px 28px;font-weight:500}
 p{min-height:2.8em;margin:14px 0 0}
-progress{accent-color:#eaff47;width:100%}
+progress{accent-color:#eaff48;width:100%}
 footer{text-align:center;margin:15px 0;font-size:12px;letter-spacing:1px}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 </style>
-<main><small>47 &nbsp; / &nbsp; COPA DEL BAZAR</small>
+<main><small>48 &nbsp; / &nbsp; COPA DEL BAZAR</small>
 <h1>ARTBAN <i>ARENA</i></h1>
 <form><label>Contraseña del juego<input type="password" autocomplete="current-password" required></label>
 <label class="opt"><input type="checkbox" id="save">Preparar para jugar sin conexión</label>
@@ -28,12 +28,12 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 <p role="status">Usa Chrome o Edge con WebGL 2. Pulsa A en tu mando para abrir el teclado.</p>
 <progress hidden max="100"></progress></form>
 <footer>15 PELEADORES &nbsp; / &nbsp; 1–2 JUGADORES &nbsp; / &nbsp; TORNEO LOCAL</footer></main>
-<script src="files47.js"></script>
+<script src="files48.js"></script>
 <script>
 const form=document.querySelector('form'),msg=document.querySelector('p'),sw=navigator.serviceWorker,bar=document.querySelector('progress'),btn=form.querySelector('button')
 let key
 sw?.addEventListener('message',e=>{if(e.data==='key'&&key)e.source.postMessage({key})})
-const err47=t=>{msg.textContent=t;btn.disabled=false;bar.hidden=true}
+const err48=t=>{msg.textContent=t;btn.disabled=false;bar.hidden=true}
 form.onsubmit=async e=>{
  e.preventDefault()
  if(btn.disabled)return
@@ -42,10 +42,10 @@ form.onsubmit=async e=>{
  try{
   if(!sw)throw Error('Activa el almacenamiento del navegador.')
   msg.textContent='Abriendo la arena…'
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=47'))await sw.register('./sw.js?v=47',{updateViaCache:'none'})
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=48'))await sw.register('./sw.js?v=48',{updateViaCache:'none'})
   else sw.getRegistration().then(r=>r?.update()).catch(()=>{})
-  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=47');i++)await new Promise(r=>setTimeout(r,80))
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=47'))throw Error('Recarga la página para actualizar la arena.')
+  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=48');i++)await new Promise(r=>setTimeout(r,80))
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=48'))throw Error('Recarga la página para actualizar la arena.')
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey'])
   key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(salt),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])
   const channel=new MessageChannel(),ticket=crypto.randomUUID()
@@ -63,12 +63,12 @@ form.onsubmit=async e=>{
   const frame=document.createElement('iframe');frame.allowFullscreen=true;frame.title='ARTBAN Arena'
   frame.onload=()=>{
    const w=frame.contentWindow,p=w.document.querySelector('#password')
-   if(!p){frame.remove();err47('Revisa tu conexión y vuelve a intentar.');return}
+   if(!p){frame.remove();err48('Revisa tu conexión y vuelve a intentar.');return}
    frame.onload=null;w.navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='key')e.source.postMessage({key})})
    p.value=pass;p.form.requestSubmit();form.reset();document.querySelector('main').hidden=true;w.focus()
   }
-  frame.src='ARTBAN_Arena_47.html?'+ticket;document.body.append(frame)
- }catch(err){err47(err.message)}
+  frame.src='ARTBAN_Arena_48.html?'+ticket;document.body.append(frame)
+ }catch(err){err48(err.message)}
 }
 </script>
 <script>(()=>{
@@ -112,5 +112,6 @@ requestAnimationFrame(tick)
  document.body.append(b)
 })()
 </script></html>
+
 
 
