@@ -1,7 +1,7 @@
-importScripts('files50.js')
+importScripts('files51.js')
 const bucket='arena44-bazar-1',memory=new Map(),keys=new Map(),loading=new Map()
 const here=p=>new URL(p,self.registration.scope).href
-const shell=['index.html','files50.js']
+const shell=['index.html','files51.js']
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(bucket)
  await Promise.all(shell.map(async n=>{const r=await fetch(here(n),{cache:'reload'});if(!r.ok)throw Error(n);await cache.put(here(n),r)}))
@@ -10,7 +10,7 @@ self.oninstall=e=>e.waitUntil((async()=>{
 self.onactivate=e=>e.waitUntil((async()=>{
  await self.clients.claim()
  const cache=await caches.open(bucket),keep=new Set(paths.map(here))
- for(const req of await cache.keys())if(/\/b\d+-\d+\.bin$/.test(req.url)&&!keep.has(req.url))await cache.delete(req)
+ for(const req of await cache.keys())if((/\/b\d+-\d+\.bin$/.test(req.url)&&!keep.has(req.url))||(/\/files\d+\.js$/.test(req.url)&&req.url!==here('files51.js')))await cache.delete(req)
 })())
 async function part(i){
  if(memory.has(i)){let a=memory.get(i);memory.delete(i);memory.set(i,a);return a}
@@ -96,6 +96,8 @@ self.onfetch=e=>{
  return await cache.match(here(file))||Response.error()
  })())
 }
+
+
 
 
 
