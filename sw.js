@@ -1,7 +1,7 @@
-importScripts('files48.js')
+importScripts('files49.js')
 const bucket='arena44-bazar-1',memory=new Map(),keys=new Map(),loading=new Map()
 const here=p=>new URL(p,self.registration.scope).href
-const shell=['index.html','files48.js']
+const shell=['index.html','files49.js']
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(bucket)
  await Promise.all(shell.map(async n=>{const r=await fetch(here(n),{cache:'reload'});if(!r.ok)throw Error(n);await cache.put(here(n),r)}))
@@ -92,6 +92,7 @@ self.onfetch=e=>{
  return await cache.match(here(file))||Response.error()
  })())
 }
+
 
 
 
