@@ -32,7 +32,7 @@ form{grid-column:2;grid-row:1;padding:14px}p{min-height:2em;margin-top:7px}.opt{
 <p role="status">Usa Chrome o Edge con WebGL 2. En celular, gira la pantalla para jugar. Con mando, pulsa A para escribir.</p>
 <progress hidden max="100"></progress></form>
 <footer>15 PELEADORES &nbsp; / &nbsp; 1–2 JUGADORES &nbsp; / &nbsp; TORNEO LOCAL</footer></main>
-<script src="files52.js"></script>
+<script src="files52a.js"></script>
 <script>
 const form=document.querySelector('form'),msg=document.querySelector('p'),sw=navigator.serviceWorker,bar=document.querySelector('progress'),btn=form.querySelector('button')
 let key
@@ -46,10 +46,10 @@ form.onsubmit=async e=>{
  try{
   if(!document.createElement('canvas').getContext('webgl2'))throw Error('Necesitas WebGL 2. Activa la aceleración gráfica o prueba otro navegador.');if(!sw)throw Error('Activa el almacenamiento del navegador.')
   msg.textContent='Abriendo la arena…'
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=52'))await sw.register('./sw.js?v=52',{updateViaCache:'none'})
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=52a'))await sw.register('./sw.js?v=52a',{updateViaCache:'none'})
   else sw.getRegistration().then(r=>r?.update()).catch(()=>{})
-  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=52');i++)await new Promise(r=>setTimeout(r,80))
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=52'))throw Error('Recarga la página para actualizar la arena.')
+  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=52a');i++)await new Promise(r=>setTimeout(r,80))
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=52a'))throw Error('Recarga la página para actualizar la arena.')
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey'])
   key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(salt),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])
   const channel=new MessageChannel(),ticket=crypto.randomUUID()
