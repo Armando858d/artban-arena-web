@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARTBAN Arena 59 · Copa del bazar · Revancha</title>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARTBAN Arena 60 · Copa del bazar · Revancha</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 8% 15%,#184265,transparent 57%),radial-gradient(ellipse at 90% 90%,#60143d,transparent 64%),#090e20;color:white;font:700 16px Arial}
@@ -20,10 +20,10 @@ footer{text-align:center;margin:15px 0;font-size:12px;letter-spacing:1px}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 @media(max-height:560px) and (orientation:landscape){
 main{width:min(84vw,740px);display:grid;grid-template-columns:38% 62%;align-items:center;margin:8px auto}
-h1,main>small,footer{grid-column:1;grid-row:1;margin:0}main>small{align-self:start;margin-top:22px;letter-spacing:1px}footer{align-self:end;margin:0 13px 18px 0}h1{font-size:clamp(32px,6vw,59px)}
+h1,main>small,footer{grid-column:1;grid-row:1;margin:0}main>small{align-self:start;margin-top:22px;letter-spacing:1px}footer{align-self:end;margin:0 13px 18px 0}h1{font-size:clamp(32px,6vw,60px)}
 form{grid-column:2;grid-row:1;padding:14px}p{min-height:2em;margin-top:7px}.opt{margin-top:8px}.tip{font-size:12px}input[type=password],button{padding:9px;margin-top:7px}}
 </style>
-<main><small>59 &nbsp; / &nbsp; COPA DEL BAZAR</small>
+<main><small>60 &nbsp; / &nbsp; COPA DEL BAZAR</small>
 <h1>ARTBAN <i>ARENA</i></h1>
 <form><label>Contraseña del juego<input type="password" autocomplete="current-password" required></label>
 <label class="opt"><input type="checkbox" id="save">Preparar para jugar sin conexión</label>
@@ -32,7 +32,7 @@ form{grid-column:2;grid-row:1;padding:14px}p{min-height:2em;margin-top:7px}.opt{
 <p role="status">Usa Chrome o Edge con WebGL 2. En celular, gira la pantalla para jugar. Con mando, pulsa A para escribir.</p>
 <progress hidden max="100"></progress></form>
 <footer>15 PELEADORES &nbsp; / &nbsp; 1–2 JUGADORES &nbsp; / &nbsp; TORNEO LOCAL</footer></main>
-<script src="files59.js"></script>
+<script src="files60.js"></script>
 <script>
 const form=document.querySelector('form'),msg=document.querySelector('p'),sw=navigator.serviceWorker,bar=document.querySelector('progress'),btn=form.querySelector('button')
 let key
@@ -46,10 +46,10 @@ form.onsubmit=async e=>{
  try{
   if(!document.createElement('canvas').getContext('webgl2'))throw Error('Necesitas WebGL 2. Activa la aceleración gráfica o prueba otro navegador.');if(!sw)throw Error('Activa el almacenamiento del navegador.')
   msg.textContent='Abriendo la arena…'
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=59'))await sw.register('./sw.js?v=59',{updateViaCache:'none'})
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=60'))await sw.register('./sw.js?v=60',{updateViaCache:'none'})
   else sw.getRegistration().then(r=>r?.update()).catch(()=>{})
-  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=59');i++)await new Promise(r=>setTimeout(r,80))
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=59'))throw Error('Recarga la página para actualizar la arena.')
+  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=60');i++)await new Promise(r=>setTimeout(r,80))
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=60'))throw Error('Recarga la página para actualizar la arena.')
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey'])
   key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(salt),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])
   const channel=new MessageChannel(),ticket=crypto.randomUUID()
@@ -71,7 +71,7 @@ form.onsubmit=async e=>{
    frame.onload=null;w.navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='key')e.source.postMessage({key})})
    p.value=pass;p.form.requestSubmit();form.reset();document.querySelector('main').hidden=true;w.focus()
   }
-  frame.src='ARTBAN_Arena_59.html?'+ticket;document.body.append(frame)
+  frame.src='ARTBAN_Arena_60.html?'+ticket;document.body.append(frame)
  }catch(err){err52(err.message)}
 }
 </script>
