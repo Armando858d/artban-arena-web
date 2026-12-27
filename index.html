@@ -1,55 +1,276 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARTBAN Arena 67 · Copa del bazar · Revancha</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 8% 15%,#184265,transparent 57%),radial-gradient(ellipse at 90% 90%,#60143d,transparent 67%),#090e20;color:white;font:700 16px Arial}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(126deg,#09051505 0 6vw,transparent 6vw 15vw),radial-gradient(#ffffff24 .75px,transparent 1px) 0 0/6px 6px}
-main{position:relative;width:min(87vw,500px);margin:4vh auto}
-h1{font:italic 1000 clamp(36px,9vw,67px)/.94 Arial;letter-spacing:-.075em;text-shadow:-3px 4px #d82256,1px -2px #21cdda;margin:.42em 0 .68em}
-i{color:#eaff50}small{color:#75efff;letter-spacing:3px;font-weight:900}
-form{padding:24px;background:#081226dd;border-top:3px solid #6eeeff;box-shadow:0 20px 67px #0005}
-input[type=password],button{width:100%;padding:14px;font:700 18px Arial;border:1px solid #39650e;background:#142500;color:white;margin-top:11px;border-radius:4px}
-input:focus{outline:2px solid #78eeff}button{font:italic 900 20px Arial;background:#eaff50;color:#071129;cursor:pointer;border:none}
-button:disabled{opacity:.68;cursor:progress}
-.opt{display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:18px}input[type=checkbox]{accent-color:#ceff27;width:18px;height:18px;margin:0}
-p,footer,.tip{color:#b6c8eb;font-size:14px;line-height:1.50}
-.tip{margin:6px 0 8px 28px;font-weight:500}
-p{min-height:2.8em;margin:14px 0 0}
-progress{accent-color:#eaff50;width:100%}
-footer{text-align:center;margin:15px 0;font-size:12px;letter-spacing:1px}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
-@media(max-height:560px) and (orientation:landscape){
-main{width:min(84vw,740px);display:grid;grid-template-columns:36% 64%;align-items:center;margin:8px auto}
-h1,main>small,footer{grid-column:1;grid-row:1;margin:0}main>small{align-self:start;margin-top:22px;letter-spacing:1px}footer{align-self:end;margin:0 13px 18px 0}h1{font-size:clamp(32px,6vw,67px)}
-form{grid-column:2;grid-row:1;padding:14px}p{min-height:2em;margin-top:7px}.opt{margin-top:8px}.tip{font-size:12px}input[type=password],button{padding:9px;margin-top:7px}}
-input[type=password]{font-size:18px;min-height:44px}button{min-height:44px}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}</style>
-<main><small>67 &nbsp; / &nbsp; COPA DEL BAZAR</small>
-<h1>ARTBAN <i>JUEGOS</i></h1>
-<form><label>Contraseña del juego<input type="password" autocomplete="current-password" required></label>
-<label class="opt"><input type="checkbox" id="save">Preparar para jugar sin conexión</label>
-<div class="tip">Guarda todos los escenarios, peleadores y audios en este navegador. Reserva unos 300 MB.</div>
-<button type="submit">VER LOS JUEGOS →</button>
-<p role="status">Usa Chrome o Edge con WebGL 2. En celular puedes jugar en vertical o girar para ampliar. Con mando, pulsa A para escribir.</p>
-<progress hidden max="100"></progress></form>
-<footer>ARENA　 /　 LLUVIA DE TACOS　 /　 HISTORIA</footer></main>
-<script src="files67.js"></script>
+<html lang="es-MX" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zona de juego | ARTBAN · ODA X SEMILLA</title>
+<meta name="description" content="Juega ARTBAN Arena, Lluvia de tacos y ¿Dónde está Toñito? en tu computadora o celular. Tres juegos de ARTBAN · ODA X SEMILLA.">
+<meta name="theme-color" content="#111113">
+<link rel="icon" href="zona68/omega.png">
+<link rel="preload" href="zona68/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="zona68/knewave.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('artban-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<style>@font-face{font-family:Anton;src:url(zona68/anton.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Knewave;src:url(zona68/knewave.woff2) format('woff2');font-display:swap}
+@font-face{font-family:DM;src:url(zona68/dm-sans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+:root{color-scheme:dark;--ink:#faf9f4;--paper:#101012;--hero:#0c0c0f;--line:#343439;--muted:#c1bfc6;--card:#1b1b1f;--lilac:#d9bffc;--lime:#e2ff56;--accent:var(--lilac);--tag:var(--lime);--button:var(--lime);--btnInk:#141316;--brush:var(--lime);scroll-behavior:smooth;scroll-padding-block:18px}
+:root[data-theme=light]{color-scheme:light;--ink:#171619;--paper:#fbfaf6;--hero:#fbfaf6;--line:#dcd9d2;--muted:#5b5760;--card:#fff;--accent:#9460d1;--button:#171619;--btnInk:#fff;--brush:#ffcf20;--tag:#171619}
+*{box-sizing:border-box}body{margin:0;background:var(--hero);font:500 16px/1.45 DM,Arial,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+button,input{color:inherit;background:none;font:inherit;margin:0;padding:0;border:0}
+a,button,label{cursor:pointer;touch-action:manipulation;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.library{position:absolute;width:0;height:0;overflow:hidden}
+[hidden],body:not(:has(iframe)) #expand47{display:none!important}
+iframe{position:fixed;z-index:500;inset:0;width:100%;height:100%;border:0;background:var(--paper)}
+body:has(iframe),body:has(dialog[open]){overflow:hidden}
+.wrap{width:min(87%,1340px);margin:auto}
+.ribbon,.brand,.ico,.shop,header,nav,.actions,.eyebrow,.pass,.row,.enter,#offline,#offline label,.sectionHead,h2,footer,.switch68{display:flex;align-items:center}
+.ribbon{padding:7px 10px;padding-top:calc(7px + env(safe-area-inset-top));background:var(--lilac);color:#15141b;justify-content:center;gap:13px;font-size:13px;font-weight:800}
+.ribbon svg{width:10px;height:10px}.ribbon svg:first-child{width:21px;height:17px}
+.band{background:var(--paper);border-bottom:1px solid var(--line)}
+header{height:clamp(74px,5.75vw,90px);justify-content:space-between}
+.brand{gap:4px}.brand img{width:clamp(48px,4.6vw,70px);height:54px;object-fit:contain}
+[data-theme=light] .brand img{filter:invert(1)}
+.brand span{font:400 clamp(26px,2.34vw,36px)/1 Knewave,Impact,sans-serif;transform:rotate(-4deg);letter-spacing:-.025em}
+.brand small{display:block;text-align:center;transform:rotate(4deg);font:900 .286em/1 DM,Arial,sans-serif;letter-spacing:.19em;margin:.63em -.19em 0 0}
+nav{gap:clamp(22px,3vw,52px);font:400 clamp(16px,1.25vw,20px)/1 Anton,Impact,sans-serif}
+nav>*{text-transform:uppercase;position:relative;padding:15px 0}
+nav>*:after{content:"";position:absolute;bottom:4px;left:0;right:0;height:3px;background:var(--accent);border-radius:10px;transform:scaleX(0);transition:transform .18s}
+nav>.here:after,nav>*:hover:after{transform:scaleX(1)}
+.actions{gap:16px}.ico{width:44px;height:44px;justify-content:center;border-radius:50%;flex:none}
+.ico:hover{background:#9585a529}.ico svg{width:21px;height:21px}
+.shop,.enter{gap:12px;justify-content:center;border-radius:100px;font-weight:850;letter-spacing:-.025em;transition:transform .16s,box-shadow .16s}
+.shop{background:var(--ink);color:var(--paper);padding:0 20px;min-height:44px;font-size:15px}
+.shop svg{width:17px}
+#menu68,#links68{display:none}
+.hero{display:grid;grid-template-columns:44% 56%;grid-template-rows:auto auto;padding:clamp(38px,3.5vw,68px) 0 clamp(36px,3.6vw,66px);position:relative}
+.headline{align-self:end;z-index:1}
+.eyebrow{font-size:clamp(13px,1.02vw,16px);font-weight:950;letter-spacing:.12em;color:var(--tag);gap:10px}
+.eyebrow svg{width:15px;height:15px;transform:rotate(12deg)}
+h1,h2{font:400 clamp(78px,7.45vw,122px)/1 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+h1{margin-top:.14em;transform:skew(-8deg);transform-origin:0 100%}
+h1 span{font:400 1.04em/.98 Knewave,Impact,sans-serif;letter-spacing:0;position:relative;display:inline-block;color:var(--accent);transform:skew(8deg) rotate(-3deg);margin-top:.02em}
+h1 svg{position:absolute;color:var(--brush);bottom:-.17em;left:0;width:104%;height:.21em}
+p{margin:0}.headline p{margin:clamp(28px,2.5vw,43px) 0 21px;font-size:clamp(16px,1.33vw,21px);letter-spacing:-.013em;max-width:22em;text-wrap:pretty}
+.art{grid-area:1/2/3/3;position:relative;align-self:center;justify-self:center;width:109%;margin-left:6%;isolation:isolate}
+.art:before{content:'';position:absolute;inset:-4% 1%;background:radial-gradient(ellipse,#934ed03d,transparent 69%);z-index:-1}
+.art img,.sketch{display:block;width:100%;height:auto}
+.art img{filter:drop-shadow(0 17px 13px #0005)}
+.sketch{position:absolute;inset:0}
+.sketch path:nth-child(even){stroke:var(--accent)}
+.sticker{position:absolute;right:3%;top:1%;width:16.6%;height:auto;color:var(--lime);transform:rotate(13deg);filter:drop-shadow(2px 3px 1px #14141650);font:1000 12px DM,sans-serif;letter-spacing:.1px}
+#access{grid-column:1;align-self:start;max-width:485px;z-index:1}
+label[for=password]{display:block;font-weight:800;font-size:14px;letter-spacing:-.01em}
+.row{margin:8px 0 11px;gap:10px}
+.pass{background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:36px;padding:0 6px 0 17px;height:54px;min-width:0;flex:1;gap:9px}
+.pass:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.pass svg{width:19px;color:var(--muted)}
+#password{min-width:0;width:100%;height:48px;outline:none}
+#password::placeholder{color:var(--muted)}
+#reveal68[aria-pressed=false] .strike{display:none}
+.enter{background:var(--button);color:var(--btnInk);height:54px;padding:0 clamp(19px,2vw,34px);font-size:17px;flex:none}
+.enter svg{width:22px}
+.enter:disabled{opacity:.7;cursor:progress}
+#offline{gap:8px;color:var(--muted);font-size:14px}
+#offline label{gap:9px;min-height:28px}#offline small{font-size:12px;border-left:1px solid var(--line);padding-left:9px}
+#save{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+#access output:not(:empty){display:block;font-size:14px;margin-top:10px;font-weight:700;color:var(--accent)}
+#access output.error{color:#fd796c}
+progress{width:100%;accent-color:var(--accent)}
+#games{border-block:1px solid var(--line);background:var(--paper);padding:clamp(28px,2.75vw,50px) 0 clamp(36px,4vw,74px)}
+.sectionHead,footer{justify-content:space-between}
+h2{font-size:clamp(32px,3.2vw,54px);gap:12px}
+h2 svg{width:.55em;height:.55em;color:var(--accent);transform:rotate(12deg)}
+.sectionHead span{color:var(--muted);font-size:14px}
+.gamesGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vw;margin-top:24px}
+.gamesGrid button{border-radius:20px;display:flex;align-items:center;text-align:left;padding:clamp(17px,1.75vw,30px) clamp(12px,1.38vw,24px);gap:1vw;color:#171619;transition:transform .2s}
+.gamesGrid button:first-child{background:var(--lilac)}.gamesGrid button:nth-child(2){background:#ffdc69}.gamesGrid button:last-child{background:#a7edd9}
+.gamesGrid span{display:grid;gap:4px;flex:1;letter-spacing:-.02em}
+.gamesGrid strong{font:400 clamp(20px,1.83vw,31px)/1.2 Anton,sans-serif;text-transform:uppercase}
+.gamesGrid small{font-weight:800;font-size:clamp(11px,.99vw,16px)}
+.gamesGrid svg:first-child{width:21%;height:auto;transform:rotate(-9deg)}
+.gamesGrid svg:last-child{width:32px;height:32px;padding:6px;border:1.5px solid;border-radius:50%}
+footer{font-size:13px;padding:25px 0 30px;font-weight:700;color:var(--muted)}footer b{color:var(--accent);margin:0 5px}
+dialog{border:1px solid var(--line);border-radius:22px;color:var(--ink);background:var(--paper);width:min(94vw,520px);max-height:91dvh;padding:clamp(20px,3vw,34px)}
+dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+.close{position:absolute;right:13px;top:13px}
+.switch68{margin:22px 0 16px;gap:8px}
+.switch68 button{border:1px solid var(--line);flex:1;border-radius:25px;min-height:44px;font-weight:800}
+.switch68 button[aria-pressed=true]{background:var(--lilac);color:#171619}
+#how68 p{font-size:16px}
+#how68 dl{margin:16px 0 22px;display:grid;grid-template-columns:40% 60%;font-size:14px}
+#how68 dl>*{padding:8px 0;border-top:1px solid var(--line)}
+#how68 dd{margin:0;font-weight:800;text-align:right}
+.go{width:100%}
+@media(hover:hover){.enter:hover,.shop:hover,.gamesGrid button:hover{transform:translateY(-3px);box-shadow:0 4px 0 var(--accent)}}
+@media(max-width:1080px){.wrap{width:91%}.hero{grid-template-columns:46% 54%}.art{width:105%;margin-left:2%}.row{gap:6px}.pass{gap:5px;padding-left:10px}.enter{padding-inline:16px;gap:6px}.actions{gap:5px}.brand img{width:43px}.shop{padding:0 14px}.gamesGrid button{padding:17px 12px}.gamesGrid svg:last-child{width:24px;height:24px;padding:4px}}
+@media(max-width:910px){nav{gap:17px}nav>*{font-size:15px}.brand span{font-size:22px}.gamesGrid strong{font-size:18px}.gamesGrid svg:last-child{display:none}.headline p{font-size:16px}#offline{font-size:12px}.hero{padding:30px 0}.pass,.enter{height:48px}.enter{font-size:15px}}
+@media(max-width:740px){
+.wrap{width:min(91%,560px)}
+header{height:64px}.ribbon{font-size:clamp(10px,2.7vw,12px);gap:7px}.ribbon svg:first-child{width:18px}.ribbon svg{width:7px}
+nav{display:none}.brand img{height:38px;width:41px}.brand span{font-size:22px}.actions{gap:1px}.shop{min-height:38px;font-size:13px;gap:5px;padding:0 11px}.shop svg{width:14px}#menu68{display:flex;margin-right:-6px}
+#links68:not([hidden]){display:grid;gap:4px;padding:8px 5% 18px}
+#links68>*{text-align:left;padding:12px;font-weight:800;border-bottom:1px solid var(--line)}
+.hero{display:flex;flex-direction:column;text-align:center;padding:23px 0 24px}
+.eyebrow{justify-content:center;font-size:12px}
+h1{font-size:clamp(44px,11.8vw,76px);margin-top:11px;white-space:nowrap;transform:skew(-7deg)}
+h1 br{display:none}h1 span{margin-left:.23em}
+.headline p{font-size:clamp(14px,3.8vw,17px);max-width:25em;margin:19px auto 0;text-wrap:balance}
+.art{width:min(100%,49vh);margin:16px auto 14px}
+#access{text-align:left;width:100%;max-width:450px;align-self:center}
+#offline{font-size:clamp(12px,3.32vw,14px)}
+.row{margin-bottom:6px}.pass,.enter{height:50px}
+.gamesGrid{grid-template-columns:1fr;gap:12px;margin-top:18px}
+.gamesGrid button{padding:14px 18px;gap:14px;border-radius:16px}
+.gamesGrid svg:first-child{width:58px}.gamesGrid svg:last-child{display:block;width:31px;height:31px}
+.gamesGrid strong{font-size:22px}.gamesGrid small{font-size:13px}
+.sectionHead span{max-width:13em;text-align:right;font-size:12px}
+footer{flex-direction:column;gap:7px;padding:18px 0 max(21px,env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){.hero{padding:15px 0}.art{margin:12px auto;width:85%}.brand img{width:32px}.brand span{font-size:19px}.ico{width:39px}.enter{padding:0 13px}#offline{gap:5px}#offline small{padding-left:6px;font-size:11px}.gamesGrid strong{font-size:19px}.sectionHead span{max-width:10em}.pass>svg{display:none}}
+@media(max-height:510px) and (min-width:560px){.ribbon{display:none}.wrap{width:92%}header{height:54px}.hero{display:grid;grid-template-columns:54% 46%;padding:17px 0;text-align:left}.eyebrow{display:none}.headline p{margin:18px 0 10px;font-size:14px}.headline h1{font-size:6.2vw;white-space:nowrap;margin:0}h1 br{display:none}h1 span{margin-left:.23em}.art{width:100%;margin:0}.gamesGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.gamesGrid button{flex-direction:column;gap:5px}.gamesGrid svg:last-child{display:none}.gamesGrid strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,html{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:740px){#full68{display:none}}
+
+@media(max-width:370px){.gamesGrid button{gap:9px;padding:13px 12px}.gamesGrid svg:first-child{width:48px}.gamesGrid strong{font-size:18px}.gamesGrid small{font-size:12px}}
+@media(max-height:695px) and (max-width:520px), (max-height:470px) and (min-width:521px){
+ dialog{padding:15px;max-width:96vw;max-height:96dvh;overscroll-behavior:contain}
+ dialog h2{font-size:26px}.close{top:8px;right:9px}
+ .switch68{margin:11px 0 8px;font-size:14px}
+ #how68 p{font-size:14px;line-height:1.35;margin:10px 0}
+ #how68 dl{font-size:13px;line-height:1.3;margin:10px 0 12px}
+ #how68 dl>*{padding:6px 0}
+ .go{height:44px}
+}
+@media(max-height:470px) and (min-width:650px){
+ dialog{width:min(94vw,760px);padding:13px 22px}
+ dialog h2{padding-top:6px}
+ .switch68{position:absolute;top:0;right:70px;width:49%}
+ #how68{display:grid;grid-template-columns:33% 63%;gap:4%;margin-top:8px;align-items:center}
+ #how68 dl{margin:5px 0 8px}
+}
+</style>
+</head>
+<body>
+<main id="portal">
+<svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="pad68" viewBox="0 0 32 24"><path d="M11 5c3 1 7 1 10 0 4-1 6 1 7 5l2 8c1 5-3 6-6 3l-4-4h-8l-4 4c-3 3-7 2-6-3l2-8c1-4 3-6 7-5Z"/><path d="M7 11h6m-3-3v6m10-2h.1M24 9h.1"/></symbol>
+<symbol id="arrow68" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="star68" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0 15 9 24 12 15 15 12 24 9 15 0 12 9 9Z"/></symbol>
+<symbol id="external68" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="sun68" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon68" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+</defs></svg>
+<div class="ribbon"><svg><use href="#pad68"/></svg> PC y celular <svg><use href="#star68"/></svg> 1–2 jugadores <svg><use href="#star68"/></svg> Mando compatible</div>
+<div class="band"><header class="wrap">
+<a href="#portal" class="brand" aria-label="ARTBAN · ODA X SEMILLA, inicio"><img src="zona68/logo.png" alt=""><span>ARTBAN<small>ODA X SEMILLA</small></span></a>
+<nav aria-label="Principal"><a class="here" href="#portal">Zona de juego</a><a href="#games">Juegos</a><button type="button" data-guide="0">Cómo jugar</button></nav>
+<div class="actions"><button id="full68" hidden type="button" class="ico" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button class="ico" id="theme68" type="button" aria-label="Cambiar tema"><svg><use href="#sun68"/></svg></button>
+<a class="shop" href="https://armando858d.github.io/ODA/tienda.html" target="_blank" rel="noopener">Tienda <svg><use href="#external68"/></svg></a>
+<button type="button" id="menu68" class="ico" aria-expanded="false" aria-label="Menú" aria-controls="links68"><svg><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</header>
+<div id="links68" hidden><button hidden type="button" id="fullM68">Pantalla completa</button><a href="#games">Juegos</a><button type="button" data-guide="0">Cómo jugar</button><a href="https://armando858d.github.io/ODA/" target="_blank" rel="noopener">Visitar ARTBAN ↗</a></div>
+</div>
+<div class="hero wrap">
+<div class="headline">
+<div class="eyebrow"><svg><use href="#star68"/></svg> ODA X SEMILLA</div>
+<h1>Zona de<br><span>juego<svg viewBox="0 0 330 31" preserveAspectRatio="none" aria-hidden="true"><path d="M5 21Q125 -1 324 8Q167 6 30 25Q182 11 302 15" stroke-width="5"/></svg></span></h1>
+<p>Tus figuras favoritas de ARTBAN cobran vida. Pelea, atrapa tacos y rescata a Toñito.</p>
+</div>
+<div class="art">
+<img src="zona68/barrio-1200.webp" srcset="zona68/barrio-720.webp 720w, zona68/barrio-1200.webp 1200w, zona68/barrio-1536.webp 1536w" sizes="(max-width:740px) 92vw, (min-width:1550px) 800px, 52vw" width="1536" height="1024" fetchpriority="high" alt="Gato Banana, Mariachi, Pibble Fresa, Fino y Chihuahua junto a sus cuadros en las gradas de ARTBAN">
+<svg viewBox="0 0 900 600" class="sketch" aria-hidden="true">
+<path d="M95 70 63 41m59 4L111 9m47 24 11-24" stroke-width="8"/>
+<path d="M350 16q-3 34-35 40 32-1 30 38 6-37 36-40-33-2-31-38Z" stroke-width="5"/>
+<path d="M822 260q-1 47-45 53 41 1 39 51 8-46 49-54-43 0-43-50Z" stroke-width="7"/>
+<path d="M25 262q-23 46 6 53t43-31q5-22-21-18-38 9-10 75l29 35m-3-31 4 32-35-6" stroke-width="6"/></svg>
+<svg class="sticker" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring68" d="M60 60m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs>
+<polygon points="118.00,60.00 112.74,65.19 116.89,71.32 110.72,75.39 113.59,82.20 106.74,84.98 108.23,92.22 100.97,93.62 101.01,101.01 93.62,100.97 92.22,108.23 84.98,106.74 82.20,113.59 75.39,110.72 71.32,116.89 65.19,112.74 60.00,118.00 54.81,112.74 48.68,116.89 44.61,110.72 37.80,113.59 35.02,106.74 27.78,108.23 26.38,100.97 18.99,101.01 19.03,93.62 11.77,92.22 13.26,84.98 6.41,82.20 9.28,75.39 3.11,71.32 7.26,65.19 2.00,60.00 7.26,54.81 3.11,48.68 9.28,44.61 6.41,37.80 13.26,35.02 11.77,27.78 19.03,26.38 18.99,18.99 26.38,19.03 27.78,11.77 35.02,13.26 37.80,6.41 44.61,9.28 48.68,3.11 54.81,7.26 60.00,2.00 65.19,7.26 71.32,3.11 75.39,9.28 82.20,6.41 84.98,13.26 92.22,11.77 93.62,19.03 101.01,18.99 100.97,26.38 108.23,27.78 106.74,35.02 113.59,37.80 110.72,44.61 116.89,48.68 112.74,54.81" fill="currentColor" stroke="currentColor" stroke-width="3"/>
+<text fill="#111113" stroke="none" textLength="250"><textPath href="#ring68" textLength="250">HECHO EN MÉXICO ✦ ARTBAN ✦ </textPath></text>
+<use href="#pad68" x="29" y="32" width="62" height="48" stroke="#111113" stroke-width="2.3"/></svg>
+</div>
+<form id="access">
+<label for="password">Contraseña de acceso</label>
+<div class="row"><div class="pass"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+<input type="password" required id="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="Tu contraseña">
+<button id="reveal68" class="ico" type="button" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="strike" d="M3 3l18 18"/></svg></button></div>
+<button class="enter" type="submit">Entrar <svg><use href="#arrow68"/></svg></button></div>
+<div id="offline"><label for="save"><input type="checkbox" id="save">Preparar para jugar sin conexión</label><small>≈ 245 MB</small></div>
+<output role="status" aria-live="polite"></output><progress hidden max="100"></progress>
+</form>
+</div>
+<section id="games" aria-labelledby="gamesTitle">
+<div class="wrap">
+<div class="sectionHead"><h2 id="gamesTitle">Los juegos <svg><use href="#star68"/></svg></h2><span>Elige uno para ver los controles</span></div>
+<div class="gamesGrid"><button type="button" data-guide="0" aria-label="Cómo jugar a ARTBAN Arena"><svg aria-hidden="true" viewBox="0 0 80 80" style="stroke-width:3"><path d="M22 54C9 48 5 34 9 23 13 9 33 3 49 10c9 4 11 11 10 23 10-1 13 8 7 16l-9 11-1 13H19z" fill="#ff765c"/><path d="M49 10c10 8 4 21-3 23L29 38M54 34c-7 1-15 13-14 21M15 25c1-5 7-10 14-11" fill="none"/><path d="m19 54 40 2-2 16-39 1Z" fill="#fff8e9"/><path d="M30 63h17M62 21l7-7m-4 13h9M56 8l2-6"/></svg><span><strong>ARTBAN Arena</strong><small>Peleas · 1–2 jugadores</small></span><svg aria-hidden="true"><use href="#arrow68"/></svg></button><button type="button" data-guide="1" aria-label="Cómo jugar a Lluvia de tacos"><svg aria-hidden="true" viewBox="0 0 80 80" style="stroke-width:3"><path d="M6 54q-4-10 5-15-5-14 9-13-2-13 12-8 6-11 15-1 14-5 13 8 13-2 12 12L59 58Z" fill="#75d58a"/><path d="M11 54Q5 25 34 25q22 0 30 29" fill="#f06b51"/><path d="M6 54c4-27 47-32 58 0l8 10H16Q6 64 6 54Z" fill="#fff0a0"/><path d="M9 60q12-46 57-27 13 9 9 31H14" fill="#ffbb36"/><path d="M27 49h.2m9 8h.2m15-13h.2m12 8h.2M4 14h9M14 5l5 7M47 3l-3 5" stroke-width="4"/></svg><span><strong>Lluvia de tacos</strong><small>Arcade · 1–2 jugadores</small></span><svg aria-hidden="true"><use href="#arrow68"/></svg></button><button type="button" data-guide="2" aria-label="Cómo jugar a ¿Dónde está Toñito?"><svg aria-hidden="true" viewBox="0 0 80 80" style="stroke-width:3"><path d="M47 50 66 72Q78 74 75 63L54 45Z" fill="#ff845f"/><circle cx="34" cy="32" r="27" fill="#c39cf5"/><circle cx="34" cy="32" r="21" fill="#fff9e8"/><g fill="#19171a" stroke="none"><ellipse cx="24" cy="30" rx="3" ry="4"/><ellipse cx="31" cy="24" rx="3" ry="4"/><ellipse cx="39" cy="24" rx="3" ry="4"/><ellipse cx="45" cy="31" rx="3" ry="4"/><path d="M27 43Q24 39 31 33Q35 28 40 35Q47 45 39 44L34 43Z"/></g><path d="M62 12l5-6M67 20l8-2M13 59l-4 7M22 64l-1 8"/></svg><span><strong>¿Dónde está Toñito?</strong><small>Historia · 1 jugador</small></span><svg aria-hidden="true"><use href="#arrow68"/></svg></button></div>
+</div>
+</section>
+<footer class="wrap"><span>ARTBAN <b>✦</b> ODA X SEMILLA</span><span>Aguascalientes, México</span></footer>
+<dialog id="guide68" aria-labelledby="guideTitle"><button class="ico close" aria-label="Cerrar" type="button"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+<h2 id="guideTitle">Cómo jugar</h2><div class="switch68"><button data-tab="0">Arena</button><button data-tab="1">Tacos</button><button data-tab="2">Historia</button></div>
+<div id="how68"></div><button class="enter go" type="button">Ir al acceso <svg><use href="#arrow68"/></svg></button>
+</dialog>
+</main>
+<script>(()=>{
+const el=id=>document.getElementById(id),root=document.documentElement,theme=el('theme68'),m=el('menu68'),links=el('links68'),g=el('guide68'),pw=el('password'),eye=el('reveal68')
+function apply(){
+ const dark=root.dataset.theme==='dark'
+ theme.querySelector('use').setAttribute('href',dark?'#sun68':'#moon68')
+ theme.title=dark?'Activar modo claro':'Activar modo oscuro'
+ theme.setAttribute('aria-label',theme.title)
+ document.querySelector('meta[name="theme-color"]').content=dark?'#101012':'#fbfaf6'
+}
+apply()
+theme.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';apply();try{localStorage.setItem('artban-theme',root.dataset.theme)}catch{}}
+const menu=on=>{links.hidden=!on;m.setAttribute('aria-expanded',String(on))}
+m.onclick=()=>menu(links.hidden)
+document.addEventListener('click',e=>{if(!m.contains(e.target))menu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+eye.onclick=()=>{
+ const show=pw.type==='password'
+ pw.type=show?'text':'password';eye.setAttribute('aria-pressed',String(show));eye.setAttribute('aria-label',show?'Ocultar contraseña':'Mostrar contraseña')
+}
+pw.form.addEventListener('submit',()=>{if(pw.type==='text')eye.click();pw.blur()})
+const guides=[
+ ['Elige un peleador y gana dos rondas. Prueba tus combos en Entrenamiento antes de retar a alguien.',[['Moverte','A y D · Stick izquierdo'],['Puño / Patada','J y K · X y A'],['Súper / Poder','U y L · B y Y'],['En celular','Usa la palanca y los botones en pantalla.']]],
+ ['Atrapa los tacos dorados y esquiva las bombas. En los últimos 15 segundos los puntos de comida valen el doble.',[['Jugador 1','A y D · Espacio para impulso'],['Jugador 2','← y → · Enter para impulso'],['Poder','W para J1 · ↑ para J2'],['Mando','Stick · A impulso · X poder'],['En celular','Arrastra para correr o usa las flechas.']]],
+ ['Ayuda al Chihuahua a rescatar a Toñito. Sigue las pistas, derrota a los drones y visita los locales del barrio.',[['Moverte','WASD · Stick izquierdo'],['Saltar / Disparar','Espacio y X · A y X'],['Golpear / Entrar','J y E · RT y RB'],['Diario','M · Y'],['En celular','En vertical, los controles están debajo de la escena.']]]
+]
+function tab(i){
+ g.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tab===i)))
+ const [desc,rows]=guides[i]
+ el('how68').innerHTML='<p>'+desc+'</p><dl>'+rows.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>'
+}
+document.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{tab(+b.dataset.guide);g.showModal()})
+g.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(+b.dataset.tab))
+g.querySelector('.close').onclick=()=>g.close()
+g.querySelector('.go').onclick=()=>{g.close();pw.focus();pw.scrollIntoView({block:'center'})}
+g.onclick=e=>{const r=g.getBoundingClientRect();if(e.target===g&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))g.close()}
+if(document.fullscreenEnabled){
+ const a=el('full68'),b=el('fullM68')
+ a.hidden=b.hidden=false
+ a.onclick=b.onclick=()=>{(document.fullscreenElement?document.exitFullscreen():root.requestFullscreen()).catch(()=>{})}
+ document.addEventListener('fullscreenchange',()=>{b.textContent=a.title=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa';a.setAttribute('aria-label',a.title)})
+}
+})()</script>
+<script src="files68.js"></script>
 <script>
-const form=document.querySelector('form'),msg=document.querySelector('p'),sw=navigator.serviceWorker,bar=document.querySelector('progress'),btn=form.querySelector('button')
+const form=document.querySelector('form'),msg=form.querySelector('output'),sw=navigator.serviceWorker,bar=document.querySelector('progress'),btn=form.querySelector('button[type=submit]')
 let key
 sw?.addEventListener('message',e=>{if(e.data==='key'&&key)e.source.postMessage({key})})
-const err52=t=>{msg.textContent=t;btn.disabled=false;bar.hidden=true}
+const err52=t=>{msg.className='error';msg.textContent=t;btn.disabled=false;bar.hidden=true}
 form.onsubmit=async e=>{
  e.preventDefault()
  if(btn.disabled)return
- const pass=form.querySelector('input').value,prepare=document.querySelector('#save').checked
- btn.disabled=true
+ const pass=form.querySelector('input').value.trim(),prepare=document.querySelector('#save').checked
+ msg.className='';btn.disabled=true
  try{
   if(!document.createElement('canvas').getContext('webgl2'))throw Error('Necesitas WebGL 2. Activa la aceleración gráfica o prueba otro navegador.');if(!sw)throw Error('Activa el almacenamiento del navegador.')
-  msg.textContent='Abriendo la arena…'
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=67'))await sw.register('./sw.js?v=67',{updateViaCache:'none'})
+  msg.textContent='Verificando el acceso…'
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=68'))await sw.register('./sw.js?v=68',{updateViaCache:'none'})
   else sw.getRegistration().then(r=>r?.update()).catch(()=>{})
-  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=67');i++)await new Promise(r=>setTimeout(r,80))
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=67'))throw Error('Recarga la página para actualizar la arena.')
+  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=68');i++)await new Promise(r=>setTimeout(r,80))
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=68'))throw Error('Recarga la página para actualizar la arena.')
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey'])
   key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(salt),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])
   const channel=new MessageChannel(),ticket=crypto.randomUUID()
@@ -64,14 +285,14 @@ form.onsubmit=async e=>{
    sw.controller.postMessage({key,ticket,prepare},[channel.port2])
   })
   msg.textContent=prepare?'Juego guardado. Iniciando…':'Cargando el escenario y los peleadores…'
-  const frame=document.createElement('iframe');frame.allowFullscreen=true;frame.title='ARTBAN Arena'
+  const frame=document.createElement('iframe');frame.allowFullscreen=true;frame.title='Zona de juego · ARTBAN'
   frame.onload=()=>{
    const w=frame.contentWindow,p=w.document.querySelector('#password')
    if(!p){frame.remove();err52('Revisa tu conexión y vuelve a intentar.');return}
    frame.onload=null;w.navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='key')e.source.postMessage({key})})
-   p.value=pass;p.form.requestSubmit();form.reset();document.querySelector('main').hidden=true;w.focus()
+   p.value=pass;p.form.requestSubmit();form.reset();document.querySelector('main').hidden=true;window.scrollTo(0,0);w.focus()
   }
-  frame.src='ARTBAN_Arena_67.html?'+ticket;document.body.append(frame)
+  frame.src='ARTBAN_Arena_68.html?'+ticket;document.body.append(frame)
  }catch(err){err52(err.message)}
 }
 </script>
@@ -79,12 +300,12 @@ form.onsubmit=async e=>{
 const pw=document.querySelector('input[type=password]')
 if(!pw)return
 const pad=document.createElement('div')
-pad.style.cssText='position:fixed;z-index:2147483645;bottom:2vh;left:50%;transform:translateX(-50%);background:#080f20f7;border:2px solid #7ceaff;width:min(620px,94vw);padding:14px 20px;box-shadow:0 12px 43px #0009;color:white;font:700 16px system-ui'
+pad.style.cssText='position:fixed;z-index:2147483645;bottom:2vh;left:50%;transform:translateX(-50%);background:#16141afb;border-radius:18px;border:2px solid #d9bffc;width:min(620px,94vw);padding:14px 20px;box-shadow:0 12px 43px #0009;color:white;font:700 16px system-ui'
 let index=0,caps=false,last={},opened=false,seen=false
 const rows='1234567890qwertyuiopasdfghjkl-zxcvbnm_!?.@#$%&*+/='
-const paint=()=>{pad.innerHTML='<div style="margin-bottom:10px">8BitDo &nbsp; / &nbsp; Acceso &nbsp; '+('•'.repeat(Math.min(32,pw.value.length)))+'</div><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:5px">'+[...(caps?rows.toUpperCase():rows)].map((x,n)=>'<span style="text-align:center;padding:6px 0;background:'+(n===index?'#ddff38;color:#111':'#283559')+'">'+x+'</span>').join('')+'</div><div style="font-size:13px;margin-top:10px">A Escribir · X Borrar · Y Mayúsculas · Menú Entrar · B Cerrar</div>'}
+const paint=()=>{pad.innerHTML='<div style="margin-bottom:10px">8BitDo &nbsp; / &nbsp; Acceso &nbsp; '+('•'.repeat(Math.min(32,pw.value.length)))+'</div><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:5px">'+[...(caps?rows.toUpperCase():rows)].map((x,n)=>'<span style="text-align:center;padding:6px 0;background:'+(n===index?'#e2ff56;color:#111':'#39343f')+'">'+x+'</span>').join('')+'</div><div style="font-size:13px;margin-top:10px">A Escribir · X Borrar · Y Mayúsculas · Menú Entrar · B Cerrar</div>'}
 function tick(){
- if(!pw.isConnected||document.querySelector('iframe')){pad.remove();return}if(document.querySelector('button').disabled){pad.remove();opened=false;requestAnimationFrame(tick);return}
+ if(!pw.isConnected||document.querySelector('iframe')){pad.remove();return}if(document.querySelector('button[type=submit]').disabled){pad.remove();opened=false;requestAnimationFrame(tick);return}
  const g=Array.from(navigator.getGamepads?.()||[]).find(x=>x?.connected!==false&&x?.buttons?.length>=16)
  if(g){
  const b=n=>!!g.buttons[n]?.pressed,a=g.axes[0]||0,y=g.axes[1]||0,q={l:b(14)||a<-.55,r:b(15)||a>.55,u:b(12)||y<-.55,d:b(13)||y>.55,a:b(0),b:b(1),x:b(2),y:b(3),m:b(9)}
