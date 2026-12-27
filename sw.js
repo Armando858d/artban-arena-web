@@ -1,7 +1,7 @@
 importScripts('files68.js')
 const bucket='arena44-bazar-1',memory=new Map(),keys=new Map(),loading=new Map()
 const here=p=>new URL(p,self.registration.scope).href
-const shell=['index.html','files68.js','zona68/anton.woff2','zona68/knewave.woff2','zona68/dm-sans.woff2','zona68/logo.png','zona68/barrio-720.webp','zona68/barrio-1200.webp','zona68/barrio-1536.webp','zona68/omega.png']
+const shell=['index.html','files68.js','zona68/anton.woff2','zona68/knewave.woff2','zona68/dm-sans.woff2','zona68/logo.png','zona68/trono-720.webp','zona68/trono-1200.webp','zona68/trono-1536.webp','zona68/omega.png']
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(bucket)
  await Promise.all(shell.map(async n=>{const r=await fetch(here(n),{cache:'reload'});if(!r.ok)throw Error(n);await cache.put(here(n),r)}))

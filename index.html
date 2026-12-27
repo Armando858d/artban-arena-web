@@ -54,11 +54,8 @@ h1 svg{position:absolute;color:var(--brush);bottom:-.17em;left:0;width:104%;heig
 p{margin:0}.headline p{margin:clamp(28px,2.5vw,43px) 0 21px;font-size:clamp(16px,1.33vw,21px);letter-spacing:-.013em;max-width:22em;text-wrap:pretty}
 .art{grid-area:1/2/3/3;position:relative;align-self:center;justify-self:center;width:109%;margin-left:6%;isolation:isolate}
 .art:before{content:'';position:absolute;inset:-4% 1%;background:radial-gradient(ellipse,#934ed03d,transparent 69%);z-index:-1}
-.art img,.sketch{display:block;width:100%;height:auto}
+.art img{display:block;width:100%;height:auto}
 .art img{filter:drop-shadow(0 17px 13px #0005)}
-.sketch{position:absolute;inset:0}
-.sketch path:nth-child(even){stroke:var(--accent)}
-.sticker{position:absolute;right:3%;top:1%;width:16.6%;height:auto;color:var(--lime);transform:rotate(13deg);filter:drop-shadow(2px 3px 1px #14141650);font:1000 12px DM,sans-serif;letter-spacing:.1px}
 #access{grid-column:1;align-self:start;max-width:485px;z-index:1}
 label[for=password]{display:block;font-weight:800;font-size:14px;letter-spacing:-.01em}
 .row{margin:8px 0 11px;gap:10px}
@@ -178,16 +175,7 @@ footer{flex-direction:column;gap:7px;padding:18px 0 max(21px,env(safe-area-inset
 <p>Tus figuras favoritas de ARTBAN cobran vida. Pelea, atrapa tacos y rescata a Toñito.</p>
 </div>
 <div class="art">
-<img src="zona68/barrio-1200.webp" srcset="zona68/barrio-720.webp 720w, zona68/barrio-1200.webp 1200w, zona68/barrio-1536.webp 1536w" sizes="(max-width:740px) 92vw, (min-width:1550px) 800px, 52vw" width="1536" height="1024" fetchpriority="high" alt="Gato Banana, Mariachi, Pibble Fresa, Fino y Chihuahua junto a sus cuadros en las gradas de ARTBAN">
-<svg viewBox="0 0 900 600" class="sketch" aria-hidden="true">
-<path d="M95 70 63 41m59 4L111 9m47 24 11-24" stroke-width="8"/>
-<path d="M350 16q-3 34-35 40 32-1 30 38 6-37 36-40-33-2-31-38Z" stroke-width="5"/>
-<path d="M822 260q-1 47-45 53 41 1 39 51 8-46 49-54-43 0-43-50Z" stroke-width="7"/>
-<path d="M25 262q-23 46 6 53t43-31q5-22-21-18-38 9-10 75l29 35m-3-31 4 32-35-6" stroke-width="6"/></svg>
-<svg class="sticker" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring68" d="M60 60m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs>
-<polygon points="118.00,60.00 112.74,65.19 116.89,71.32 110.72,75.39 113.59,82.20 106.74,84.98 108.23,92.22 100.97,93.62 101.01,101.01 93.62,100.97 92.22,108.23 84.98,106.74 82.20,113.59 75.39,110.72 71.32,116.89 65.19,112.74 60.00,118.00 54.81,112.74 48.68,116.89 44.61,110.72 37.80,113.59 35.02,106.74 27.78,108.23 26.38,100.97 18.99,101.01 19.03,93.62 11.77,92.22 13.26,84.98 6.41,82.20 9.28,75.39 3.11,71.32 7.26,65.19 2.00,60.00 7.26,54.81 3.11,48.68 9.28,44.61 6.41,37.80 13.26,35.02 11.77,27.78 19.03,26.38 18.99,18.99 26.38,19.03 27.78,11.77 35.02,13.26 37.80,6.41 44.61,9.28 48.68,3.11 54.81,7.26 60.00,2.00 65.19,7.26 71.32,3.11 75.39,9.28 82.20,6.41 84.98,13.26 92.22,11.77 93.62,19.03 101.01,18.99 100.97,26.38 108.23,27.78 106.74,35.02 113.59,37.80 110.72,44.61 116.89,48.68 112.74,54.81" fill="currentColor" stroke="currentColor" stroke-width="3"/>
-<text fill="#111113" stroke="none" textLength="250"><textPath href="#ring68" textLength="250">HECHO EN MÉXICO ✦ ARTBAN ✦ </textPath></text>
-<use href="#pad68" x="29" y="32" width="62" height="48" stroke="#111113" stroke-width="2.3"/></svg>
+<img src="zona68/trono-1200.webp" srcset="zona68/trono-720.webp 720w, zona68/trono-1200.webp 1200w, zona68/trono-1536.webp 1536w" sizes="(max-width:740px) 92vw, (min-width:1550px) 800px, 52vw" width="1536" height="1024" fetchpriority="high" alt="Gato Banana y Pibble Fresa chocan los guantes. Chihuahua juega desde su trono con el control en las patas.">
 </div>
 <form id="access">
 <label for="password">Contraseña de acceso</label>
@@ -267,10 +255,10 @@ form.onsubmit=async e=>{
  try{
   if(!document.createElement('canvas').getContext('webgl2'))throw Error('Necesitas WebGL 2. Activa la aceleración gráfica o prueba otro navegador.');if(!sw)throw Error('Activa el almacenamiento del navegador.')
   msg.textContent='Verificando el acceso…'
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=68'))await sw.register('./sw.js?v=68',{updateViaCache:'none'})
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=68t'))await sw.register('./sw.js?v=68t',{updateViaCache:'none'})
   else sw.getRegistration().then(r=>r?.update()).catch(()=>{})
-  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=68');i++)await new Promise(r=>setTimeout(r,80))
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=68'))throw Error('Recarga la página para actualizar la arena.')
+  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=68t');i++)await new Promise(r=>setTimeout(r,80))
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=68t'))throw Error('Recarga la página para actualizar la arena.')
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey'])
   key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(salt),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])
   const channel=new MessageChannel(),ticket=crypto.randomUUID()
