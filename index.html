@@ -241,7 +241,7 @@ if(document.fullscreenEnabled){
  document.addEventListener('fullscreenchange',()=>{b.textContent=a.title=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa';a.setAttribute('aria-label',a.title)})
 }
 })()</script>
-<script src="files68.js"></script>
+<script src="files70.js"></script>
 <script>
 const form=document.querySelector('form'),msg=form.querySelector('output'),sw=navigator.serviceWorker,bar=document.querySelector('progress'),btn=form.querySelector('button[type=submit]')
 let key
@@ -255,10 +255,10 @@ form.onsubmit=async e=>{
  try{
   if(!document.createElement('canvas').getContext('webgl2'))throw Error('Necesitas WebGL 2. Activa la aceleración gráfica o prueba otro navegador.');if(!sw)throw Error('Activa el almacenamiento del navegador.')
   msg.textContent='Verificando el acceso…'
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=68t'))await sw.register('./sw.js?v=68t',{updateViaCache:'none'})
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=70'))await sw.register('./sw.js?v=70',{updateViaCache:'none'})
   else sw.getRegistration().then(r=>r?.update()).catch(()=>{})
-  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=68t');i++)await new Promise(r=>setTimeout(r,80))
-  if(!sw.controller?.scriptURL.endsWith('sw.js?v=68t'))throw Error('Recarga la página para actualizar la arena.')
+  for(let i=0;i<300&&!sw.controller?.scriptURL.endsWith('sw.js?v=70');i++)await new Promise(r=>setTimeout(r,80))
+  if(!sw.controller?.scriptURL.endsWith('sw.js?v=70'))throw Error('Recarga la página para actualizar la arena.')
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey'])
   key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new Uint8Array(salt),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])
   const channel=new MessageChannel(),ticket=crypto.randomUUID()
@@ -280,7 +280,7 @@ form.onsubmit=async e=>{
    frame.onload=null;w.navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='key')e.source.postMessage({key})})
    p.value=pass;p.form.requestSubmit();form.reset();document.querySelector('main').hidden=true;window.scrollTo(0,0);w.focus()
   }
-  frame.src='ARTBAN_Arena_68.html?'+ticket;document.body.append(frame)
+  frame.src='ARTBAN_Arena_70.html?'+ticket;document.body.append(frame)
  }catch(err){err52(err.message)}
 }
 </script>
